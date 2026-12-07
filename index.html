@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page Designer</title>
+<script src="jszip.min.js"></script>
+<script src="templates.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CATEGORY BAR (Far Left) -->
+  <div class="category-sidebar">
+    <button class="cat-btn active" data-tab="insert" title="Insert">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      <span>Insert</span>
+    </button>
+    <button class="cat-btn" data-tab="questions" title="Questions">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+      <span>Questions</span>
+    </button>
+    <button class="cat-btn" data-tab="branding" title="Branding">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v8"></path><path d="M8 12h8"></path></svg>
+      <span>Branding</span>
+    </button>
+    <button class="cat-btn" data-tab="project" title="Project">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+      <span>Project</span>
+    </button>
+    <button class="cat-btn" data-tab="layers" title="Layers">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="21" y1="9" x2="3" y2="9"/><line x1="21" y1="15" x2="3" y2="15"/></svg>
+      <span>Layers</span>
+    </button>
+  </div>
+
+  <!-- OPTIONS PANEL (Drawer Sidebar) -->
+  <div class="sidebar drawer-sidebar">
+    <!-- Insert tab panel -->
+    <div class="opt-section active" id="tab-insert">
+      <p class="sb-title">Insert</p>
+      <div class="tool-grid">
+        <button class="tool-btn" id="btnText">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 6h16M12 6v14"/></svg>
+          Text
+        </button>
+        <button class="tool-btn" id="btnImage">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-3-3-5 5"/></svg>
+          Image
+        </button>
+        <button class="tool-btn" id="btnVideo">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 9l4-2v10l-4-2"/></svg>
+          Video
+        </button>
+        <button class="tool-btn" id="btnAudio">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+          Audio
+        </button>
+        <button class="tool-btn" id="btnShape">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><circle cx="17" cy="7" r="4"/><path d="M12 21l4-8 4 8z"/></svg>
+          Shape
+        </button>
+        <button class="tool-btn" id="btnEmbed">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/></svg>
+          Embed
+        </button>
+      </div>
+      <div class="shape-popover" id="shapePopover" hidden></div>
+      <p class="hint" style="margin-top:12px;">Tip: copy an image elsewhere and paste (Ctrl+V) directly onto the page to add it.</p>
+    </div>
+
+    <!-- Questions tab panel -->
+    <div class="opt-section" id="tab-questions" style="display:none;">
+      <p class="sb-title">Questions</p>
+      <div class="tool-grid">
+        <button class="tool-btn" id="btnQMcq">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+          MCQ
+        </button>
+        <button class="tool-btn" id="btnQFib">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h4M4 17h4"/><path d="M11 7h9M11 17h4"/><path d="M11 12h9" stroke-dasharray="2 2"/></svg>
+          Fill in blank
+        </button>
+        <button class="tool-btn" id="btnQSort">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>
+          Sort steps
+        </button>
+        <button class="tool-btn" id="btnQImgSelect">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><path d="M15 7l2 2 3-3" stroke-width="2.5"/></svg>
+          Image select
+        </button>
+        <button class="tool-btn" id="btnQFlipCard">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="5" width="12" height="14" rx="2"/><path d="M18 9l3 3-3 3"/></svg>
+          Flip card
+        </button>
+        <button class="tool-btn" id="btnQFindPair">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="4" width="7" height="7" rx="1"/><rect x="2" y="13" width="7" height="7" rx="1"/><rect x="15" y="8" width="7" height="7" rx="1"/><path d="M9 7h4M9 17h4M13 11h2"/></svg>
+          Find pair
+        </button>
+      </div>
+    </div>
+
+    <!-- Branding tab panel -->
+    <div class="opt-section" id="tab-branding" style="display:none;">
+      <p class="sb-title">Brand kit</p>
+      <label class="field-label">Logo</label>
+      <div class="logo-preview" id="logoPreview"><span>No logo yet</span></div>
+      <button class="btn btn-ghost" id="btnLogo" style="margin-bottom:12px;">Upload logo</button>
+
+      <div class="color-row"><span>Primary</span><input type="color" id="colorPrimary" value="#6C63FF"></div>
+      <div class="color-row"><span>Footer / secondary</span><input type="color" id="colorSecondary" value="#181B22"></div>
+      <div class="color-row"><span>Accent</span><input type="color" id="colorAccent" value="#F2B705"></div>
+
+      <label class="field-label" style="margin-top:12px;">Footer text</label>
+      <input type="text" id="footerText" value="© CuriousEd.ai">
+    </div>
+
+    <!-- Project tab panel -->
+    <div class="opt-section" id="tab-project" style="display:none;">
+      <p class="sb-title">Project</p>
+      <label class="field-label">Start from a template</label>
+      <div class="template-list" id="templateList"></div>
+      <label class="field-label">File name</label>
+      <input type="text" id="projectName" value="my-page">
+      <button class="btn btn-ghost" id="btnPreview" style="margin-top:4px;">Preview presentation</button>
+      <button class="btn btn-primary" id="btnSave">Save page (.zip)</button>
+      <button class="btn btn-ghost" id="btnOpen">Open saved page (.zip)…</button>
+      <button class="btn btn-ghost" id="btnOpenFolder">Open extracted folder…</button>
+      <input type="file" id="openInput" accept=".zip,.html,.htm" style="display:none">
+      <input type="file" id="openFolderInput" webkitdirectory directory multiple style="display:none">
+      <p class="autosave-status" id="autosaveStatus">Autosave is on: changes are kept in this browser.</p>
+      <p class="hint">Saving creates a .zip with your page as an HTML file plus image/video/audio/file folders. To keep editing, open that .zip here, or, if it was unzipped, choose the whole unzipped folder with "Open extracted folder".</p>
+    </div>
+
+    <!-- Layers tab panel -->
+    <div class="opt-section" id="tab-layers" style="display:none;">
+      <p class="sb-title">Layers</p>
+      <p class="hint" id="layersEmpty" style="margin-bottom:12px;">No elements on this page yet.</p>
+      <div class="layers-list" id="layersList"></div>
+    </div>
+  </div>
+
+  <!-- CENTER: canvas -->
+  <div class="workspace">
+    <div class="topbar">
+      <button class="icon-btn" id="btnUndo" title="Undo (Ctrl+Z)">↶</button>
+      <button class="icon-btn" id="btnRedo" title="Redo (Ctrl+Y)">↷</button>
+      <select id="slideSize">
+        <option value="1280x720">16:9 widescreen (1280×720)</option>
+        <option value="1366x768">CuriousEd activity (1366×768)</option>
+        <option value="1024x768">4:3 standard (1024×768)</option>
+        <option value="custom">Custom size…</option>
+      </select>
+      <input type="text" id="customW" placeholder="Width px" style="width:80px;display:none;">
+      <input type="text" id="customH" placeholder="Height px" style="width:80px;display:none;">
+      <div class="spacer"></div>
+    </div>
+    <!-- Floating Done Panel for Popup Designing -->
+    <div class="popup-design-float" id="popupDesignFloat" style="display: none;">
+      <span>Designing Popup for element: <strong id="popupDesignElemName">Text</strong></span>
+      <button class="btn-done" id="btnPopupDesignDone">Done</button>
+    </div>
+    <div class="canvas-stage">
+      <div class="canvas-outer" id="canvasOuter">
+        <div id="canvas">
+          <div class="grid-overlay" id="gridOverlay"></div>
+          <div class="empty-hint" id="emptyHint">Use "Insert" on the left to add text, images, video, audio, or links.</div>
+          <div class="footer-bar" id="footerBar">
+            <img id="footerLogo" style="display:none;">
+            <span id="footerTextDisplay">© CuriousEd.ai</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- BOTTOM FILMSTRIP (Persistent Horizontal Page List) -->
+    <div class="bottom-filmstrip" id="bottomFilmstrip">
+      <div class="filmstrip-actions">
+        <button class="icon-btn" id="btnPageAdd" title="Add page (Ctrl+M)">+</button>
+        <button class="icon-btn" id="btnPageDuplicate" title="Duplicate page">⎘</button>
+        <button class="icon-btn" id="btnPageDelete" title="Delete page">🗑</button>
+      </div>
+      <button class="filmstrip-arrow left" id="btnFilmstripPrev" title="Previous Page">◀</button>
+      <div class="filmstrip-scroll" id="filmstripScroll">
+        <div class="page-thumb-list" id="pageThumbList"></div>
+      </div>
+      <button class="filmstrip-arrow right" id="btnFilmstripNext" title="Next Page">▶</button>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDEBAR: Page + Properties -->
+  <div class="sidebar right" id="propsPanel">
+    <div class="sb-section">
+      <p class="sb-title">Page</p>
+      <label class="field-label">Page title</label>
+      <input type="text" id="pageTitle" value="My Page">
+
+      <div class="color-row"><span>Background color</span><input type="color" id="pageBg" value="#ffffff"></div>
+
+      <label class="field-label">Background image</label>
+      <div class="logo-preview" id="bgImagePreview"><span>No image</span></div>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button class="btn btn-ghost" id="btnBgImage" style="flex:1;">Upload</button>
+        <button class="btn btn-ghost" id="btnBgImageRemove" style="flex:1;">Remove</button>
+      </div>
+      <label class="field-label">Image fit</label>
+      <select id="bgFit">
+        <option value="cover">Fill (cover)</option>
+        <option value="contain">Fit (contain)</option>
+        <option value="repeat">Tile</option>
+      </select>
+
+      <label class="field-label" style="display:flex;align-items:center;gap:8px;margin-top:14px;">
+        <input type="checkbox" id="showGrid" style="width:auto;"> Show alignment grid (editor only)
+      </label>
+
+      <label class="field-label" style="margin-top:14px;">Page transition</label>
+      <select id="pageTransition">
+        <option value="none">None</option>
+        <option value="fade">Fade</option>
+        <option value="slide-h">Slide Horizontal</option>
+        <option value="slide-v">Slide Vertical</option>
+        <option value="zoom">Zoom</option>
+        <option value="flip">Flip</option>
+      </select>
+
+      <label class="field-label" style="margin-top:14px;">Teacher notes (shown only in presenter mode)</label>
+      <textarea id="pageNotes" rows="4" placeholder="Prompts, answers or reminders for this page"></textarea>
+    </div>
+    <div class="sb-section">
+      <p class="sb-title">Properties</p>
+      <p class="hint" id="propsEmpty">Select an element on the page to edit it here.</p>
+      <div id="propsBody" style="display:none;"></div>
+    </div>
+  </div>
+
+  <input type="file" id="fileInputImage" accept="image/*" style="display:none">
+  <input type="file" id="fileInputVideo" accept="video/*" style="display:none">
+  <input type="file" id="fileInputAudio" accept="audio/*" style="display:none">
+  <input type="file" id="fileInputFile" style="display:none">
+
+  <div class="modal-overlay" id="embedModalOverlay" hidden>
+    <div class="modal-box">
+      <h3 style="margin:0 0 8px;font-size:14px;">Embed HTML code</h3>
+      <p class="hint" style="margin-bottom:10px;">Paste an embed snippet -- a YouTube/Vimeo embed, Google Maps iframe, Twitter/X embed, or any custom HTML -- and it'll render live on the page.</p>
+      <textarea id="embedCodeInput" rows="8" placeholder="<iframe src=&quot;...&quot;></iframe>"></textarea>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button class="btn btn-ghost" id="embedCancelBtn" style="flex:1;">Cancel</button>
+        <button class="btn btn-primary" id="embedInsertBtn" style="flex:1;">Insert</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="questionModalOverlay" hidden>
+    <div class="modal-box" style="width:520px;max-height:85vh;display:flex;flex-direction:column;">
+      <h3 id="questionModalTitle" style="margin:0 0 8px;font-size:14px;flex:0 0 auto;"></h3>
+      <div id="questionModalBody" style="overflow-y:auto;flex:1;min-height:0;padding-right:4px;"></div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex:0 0 auto;">
+        <button class="btn btn-ghost" id="questionCancelBtn" style="flex:1;">Cancel</button>
+        <button class="btn btn-primary" id="questionInsertBtn" style="flex:1;">Insert</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="editor-zoom-overlay" id="editorZoomOverlay">
+    <div class="editor-zoom-close" id="editorZoomClose">&times;</div>
+    <div id="editorZoomContent"></div>
+  </div>
+
+  <div class="preview-overlay" id="previewOverlay" hidden>
+    <div class="preview-topbar">
+      <span class="preview-counter" id="previewCounter">1 / 1</span>
+      <div class="preview-topbar-spacer"></div>
+      <button class="icon-btn" id="previewClose" title="Close preview (Esc)">&times;</button>
+    </div>
+    <div class="preview-body">
+      <button class="preview-nav-btn" id="previewPrev" title="Previous page (\u2190)">&#8249;</button>
+      <div class="preview-container" style="position:relative; flex:1; height:100%; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:8px; box-shadow:0 10px 40px rgba(0,0,0,.4);">
+        <iframe id="previewFrame" class="preview-frame" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-downloads" style="width:100%; height:100%; border:none; background:#fff;"></iframe>
+        <canvas id="previewCanvas" class="preview-canvas" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:100;"></canvas>
+      </div>
+      <button class="preview-nav-btn" id="previewNext" title="Next page (\u2192)">&#8250;</button>
+    </div>
+    <div class="pres-notes-panel" id="presNotesPanel" hidden>
+      <div class="pres-notes-head"><span id="presNotesTitle">Teacher notes</span><button class="pres-notes-close" id="presNotesClose" title="Close notes">&times;</button></div>
+      <div id="presNotesText"></div>
+    </div>
+    <!-- Presenter Toolbar -->
+    <div class="presenter-toolbar" id="presenterToolbar">
+      <button class="pres-btn active" id="presBtnPointer" title="Pointer mode">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+      </button>
+      <button class="pres-btn" id="presBtnLaser" title="Laser pointer">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="12" cy="12" r="7"/></svg>
+      </button>
+      <button class="pres-btn" id="presBtnPen" title="Draw pen">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </button>
+      <button class="pres-btn" id="presBtnEraser" title="Eraser">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16l4-4 13 13z"/></svg>
+      </button>
+      <button class="pres-btn" id="presBtnClear" title="Clear drawings">🗑</button>
+      <button class="pres-btn" id="presBtnNotes" title="Teacher notes">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      </button>
+      <div class="pres-divider"></div>
+      <div class="pres-timer" id="presTimer">00:00</div>
+      <button class="pres-btn" id="presBtnTimerPlay" title="Pause/Play timer">⏸</button>
+      <button class="pres-btn" id="presBtnTimerReset" title="Reset timer">↺</button>
+    </div>
+  </div>
+
+  <div class="restore-banner" id="restoreBanner" hidden>
+    <span id="restoreBannerText">Unsaved work was found in this browser.</span>
+    <button class="btn btn-primary" id="restoreBannerRestore">Restore</button>
+    <button class="btn btn-ghost" id="restoreBannerDismiss">Start fresh</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
